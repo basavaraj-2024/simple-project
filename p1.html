@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Arduino Light Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    body {
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: white;
+  text-align: center;
+}
+h1 {
+  margin: 20px 0;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin: 30px 0;
+}
+
+.sensor, .servo {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 10px;
+  width: 250px;
+}
+
+input[type="range"] {
+  width: 100%;
+}
+
+.arm {
+  width: 120px;
+  height: 6px;
+  background: orange;
+  margin: 20px auto;
+  transform-origin: left center;
+  transform: rotate(90deg);
+  transition: transform 0.3s ease;
+}
+
+</style>
+<script>
+    const ldr1 = document.getElementById("ldr1");
+const ldr2 = document.getElementById("ldr2");
+
+const ldr1Value = document.getElementById("ldr1Value");
+const ldr2Value = document.getElementById("ldr2Value");
+
+const servo1 = document.getElementById("servo1");
+const servo2 = document.getElementById("servo2");
+
+const angle1Text = document.getElementById("angle1");
+const angle2Text = document.getElementById("angle2");
+
+function updateSystem() {
+  const light1 = ldr1.value;
+  const light2 = ldr2.value;
+
+  ldr1Value.textContent = light1;
+  ldr2Value.textContent = light2;
+
+  // Map light (0–100) to servo angle (0–180)
+  const angle1 = Math.round(light1 * 1.8);
+  const angle2 = Math.round(light2 * 1.8);
+
+  servo1.style.transform = `rotate(${angle1}deg)`;
+  servo2.style.transform = `rotate(${angle2}deg)`;
+
+  angle1Text.textContent = angle1;
+  angle2Text.textContent = angle2;
+}
+
+ldr1.addEventListener("input", updateSystem);
+ldr2.addEventListener("input", updateSystem);
+
+// Initial update
+updateSystem();
+
+</script>
+<body>
+  <h1>Arduino Light Tracker Dashboard</h1>
+
+  <div class="container">
+    <div class="sensor">
+      <h2>LDR Sensor 1</h2>
+      <input type="range" min="0" max="100" value="50" id="ldr1">
+      <p>Light Level: <span id="ldr1Value">50</span></p>
+    </div>
+
+    <div class="sensor">
+      <h2>LDR Sensor 2</h2>
+      <input type="range" min="0" max="100" value="50" id="ldr2">
+      <p>Light Level: <span id="ldr2Value">50</span></p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="servo">
+      <h2>Servo Motor 1</h2>
+      <div class="arm" id="servo1"></div>
+      <p>Angle: <span id="angle1">90</span>°</p>
+    </div>
+
+    <div class="servo">
+      <h2>Servo Motor 2</h2>
+      <div class="arm" id="servo2"></div>
+      <p>Angle: <span id="angle2">90</span>°</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
